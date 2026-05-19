@@ -32,48 +32,48 @@ export default function PersonasSection() {
   return (
     <section id="personas" className="bg-white py-24">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase">
+        <div className="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-8 mb-16 pb-6 border-b border-zinc-200">
+          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase shrink-0">
             Who Uses It
           </span>
-          <h2 className="text-4xl font-bold text-zinc-900 mt-4">
+          <h2 className="text-2xl font-bold text-zinc-900">
             Three roles. One confident bid.
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {personas.map((p) => (
+
+        <div className="divide-y divide-zinc-100">
+          {personas.map((p, i) => (
             <div
               key={p.role}
-              className="border border-zinc-200 rounded-xl p-8 flex flex-col gap-6"
+              className="grid grid-cols-1 md:grid-cols-3 gap-8 py-10"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-semibold text-zinc-900">
+              <div>
+                <span className="text-xs font-mono text-zinc-400 block mb-2">
+                  0{i + 1}
+                </span>
+                <h3 className="text-xl font-bold text-zinc-900 mb-2">
                   {p.role}
                 </h3>
-                <span className="text-xs bg-zinc-100 text-zinc-600 px-2.5 py-1 rounded-md shrink-0">
+                <span className="inline-block text-xs bg-orange-50 text-orange-600 px-2.5 py-1 rounded-md font-medium mb-3">
                   {p.tag}
                 </span>
+                <p className="text-zinc-500 text-sm leading-relaxed">
+                  {p.description}
+                </p>
               </div>
-              <p className="text-zinc-600 text-sm leading-relaxed -mt-2">
-                {p.description}
-              </p>
-              <div className="border-t border-zinc-100 pt-6 flex flex-col gap-4">
-                <div>
-                  <p className="text-xs font-semibold text-zinc-900 uppercase tracking-wide mb-1.5">
-                    Goal
-                  </p>
-                  <p className="text-zinc-500 text-sm leading-relaxed">
-                    {p.goal}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-zinc-900 uppercase tracking-wide mb-1.5">
-                    Without this tool
-                  </p>
-                  <p className="text-zinc-500 text-sm leading-relaxed">
-                    {p.frustration}
-                  </p>
-                </div>
+              <div className="border-l border-zinc-100 pl-8">
+                <p className="text-xs font-semibold text-zinc-900 uppercase tracking-wide mb-3">
+                  Goal
+                </p>
+                <p className="text-zinc-600 text-sm leading-relaxed">{p.goal}</p>
+              </div>
+              <div className="border-l border-zinc-100 pl-8">
+                <p className="text-xs font-semibold text-zinc-900 uppercase tracking-wide mb-3">
+                  Without this tool
+                </p>
+                <p className="text-zinc-600 text-sm leading-relaxed">
+                  {p.frustration}
+                </p>
               </div>
             </div>
           ))}

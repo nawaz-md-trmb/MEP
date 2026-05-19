@@ -13,33 +13,37 @@ const outcomes = [
 
 export default function Impact() {
   return (
-    <section id="impact" className="bg-orange-500 py-24">
+    <section id="impact" className="bg-white py-24">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <span className="text-xs font-semibold tracking-widest text-orange-200 uppercase">
+        <div className="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-8 mb-16 pb-6 border-b border-zinc-200">
+          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase shrink-0">
             Why It Matters
           </span>
-          <h2 className="text-4xl font-bold text-white mt-4">
-            Built to help contractors
-            <br />
-            win more work, profitably
+          <h2 className="text-2xl font-bold text-zinc-900">
+            Built to help contractors win more work, profitably
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {/* Oversized editorial stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden mb-16">
           {stats.map((s) => (
-            <div key={s.value} className="border-t-2 border-orange-300 pt-6">
-              <p className="text-3xl font-bold text-white mb-2">{s.value}</p>
-              <p className="text-orange-100 text-sm">{s.label}</p>
+            <div key={s.value} className="px-10 py-10">
+              <p className="text-5xl font-bold text-orange-500 mb-3">
+                {s.value}
+              </p>
+              <p className="text-zinc-500 text-sm">{s.label}</p>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Outcomes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 divide-y divide-zinc-100">
           {outcomes.map((o) => (
-            <div key={o} className="flex gap-4 items-start">
-              <div className="mt-2 w-1.5 h-1.5 rounded-full bg-orange-300 shrink-0" />
-              <p className="text-orange-100 text-sm leading-relaxed">{o}</p>
+            <div key={o} className="flex gap-5 items-start py-6">
+              <span className="text-orange-400 font-bold text-xl leading-none mt-0.5 shrink-0">
+                —
+              </span>
+              <p className="text-zinc-600 text-sm leading-relaxed">{o}</p>
             </div>
           ))}
         </div>

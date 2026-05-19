@@ -27,33 +27,31 @@ const problems = [
 
 export default function ProblemSection() {
   return (
-    <section id="problem" className="bg-zinc-900 py-24">
+    <section id="problem" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <span className="text-xs font-semibold tracking-widest text-orange-400 uppercase">
+        <div className="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-8 mb-16 pb-6 border-b border-zinc-200">
+          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase shrink-0">
             The Challenge
           </span>
-          <h2 className="text-4xl font-bold text-white mt-4 leading-tight">
-            Estimation is broken
-            <br />
-            for MEP contractors
+          <h2 className="text-2xl font-bold text-zinc-900">
+            Estimation is broken for MEP contractors
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-zinc-700">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-14">
           {problems.map((p) => (
-            <div
-              key={p.number}
-              className="bg-zinc-900 p-10 hover:bg-zinc-800 transition-colors"
-            >
-              <span className="text-xs font-mono text-zinc-600 mb-5 block">
+            <div key={p.number} className="flex gap-6 items-start">
+              <span className="text-7xl font-bold text-zinc-100 leading-none shrink-0 select-none -mt-2">
                 {p.number}
               </span>
-              <h3 className="text-lg font-semibold text-white mb-3">
-                {p.title}
-              </h3>
-              <p className="text-zinc-400 text-sm leading-relaxed">
-                {p.description}
-              </p>
+              <div>
+                <h3 className="font-semibold text-zinc-900 mb-2 text-base">
+                  {p.title}
+                </h3>
+                <p className="text-zinc-500 text-sm leading-relaxed">
+                  {p.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

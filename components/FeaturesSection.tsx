@@ -43,38 +43,68 @@ const features = [
   },
 ];
 
+type CardSize = "large" | "normal";
+
+function FeatureCard({
+  feature,
+  size = "normal",
+}: {
+  feature: (typeof features)[0];
+  size?: CardSize;
+}) {
+  return (
+    <div className="bg-white rounded-2xl p-8 border border-zinc-200 flex flex-col gap-4 h-full">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-mono text-zinc-400">{feature.index}</span>
+        <span className="text-xs text-orange-600 font-medium bg-orange-50 px-2.5 py-1 rounded-md">
+          {feature.who}
+        </span>
+      </div>
+      <h3
+        className={`font-bold text-zinc-900 ${
+          size === "large" ? "text-2xl" : "text-lg"
+        }`}
+      >
+        {feature.name}
+      </h3>
+      <p className="text-zinc-600 text-sm leading-relaxed">{feature.description}</p>
+    </div>
+  );
+}
+
 export default function FeaturesSection() {
   return (
-    <section id="features" className="bg-zinc-50 py-24">
+    <section id="features" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase">
+        <div className="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-8 mb-16 pb-6 border-b border-zinc-200">
+          <span className="text-xs font-semibold tracking-widest text-orange-500 uppercase shrink-0">
             What It Does
           </span>
-          <h2 className="text-4xl font-bold text-zinc-900 mt-4">
+          <h2 className="text-2xl font-bold text-zinc-900">
             Built for the full estimation workflow
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {features.map((f) => (
-            <div
-              key={f.index}
-              className="bg-white rounded-xl p-8 border border-zinc-200 flex flex-col gap-4"
-            >
-              <span className="text-xs font-mono text-zinc-400">{f.index}</span>
-              <div>
-                <h3 className="text-lg font-semibold text-zinc-900 mb-2">
-                  {f.name}
-                </h3>
-                <span className="inline-block text-xs text-orange-600 font-medium bg-orange-50 px-2.5 py-1 rounded-md">
-                  {f.who}
-                </span>
-              </div>
-              <p className="text-zinc-600 text-sm leading-relaxed">
-                {f.description}
-              </p>
-            </div>
-          ))}
+
+        {/* Bento grid: 2+1 / 1+2 / 1+2 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="md:col-span-2">
+            <FeatureCard feature={features[0]} size="large" />
+          </div>
+          <div>
+            <FeatureCard feature={features[1]} />
+          </div>
+          <div>
+            <FeatureCard feature={features[2]} />
+          </div>
+          <div className="md:col-span-2">
+            <FeatureCard feature={features[3]} size="large" />
+          </div>
+          <div>
+            <FeatureCard feature={features[4]} />
+          </div>
+          <div className="md:col-span-2">
+            <FeatureCard feature={features[5]} size="large" />
+          </div>
         </div>
       </div>
     </section>
